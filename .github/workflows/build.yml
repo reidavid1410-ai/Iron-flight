@@ -7,8 +7,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Descomprimir el mod
-        run: unzip -oq "$(ls *.zip | head -n1)" -d mod
+      - name: Descomprimir la version mas nueva
+        run: |
+          ZIP=$(ls iron-flight-[0-9]*.zip | sort -V | tail -n1)
+          echo "Compilando: $ZIP"
+          unzip -oq "$ZIP" -d mod
 
       - uses: actions/setup-java@v4
         with:
